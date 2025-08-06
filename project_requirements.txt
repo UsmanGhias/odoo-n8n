@@ -1,0 +1,391 @@
+Phase 1 – Technical assessment and readiness
+We are seeking a technical consultant or team to design and implement a cost-efficient, scalable solution
+for the automation of academic certificate issuance in a university environment
+The goal of this phase is to execute a Proof of Concept to validate the technical capabilities of this
+architecture to combine the internal process management capabilities of Odoo Open Source with the
+external orchestration power of n8n for integrations and document automation.
+
+
+
+API integrations (API Rest and WebHook) with external systems
+
+
+
+Single SignOn and Multifactor authentication
+
+
+
+Receiving and validating student requests (using forms)
+
+
+
+PDF generation with dynamic templates
+
+
+
+QR code validation
+
+
+
+Electronic signature integration
+
+
+
+Payment Gateway integration
+
+
+
+PDF storage and mail sending
+
+
+
+Delivering the certificate via email
+
+
+
+Logging and storing the certificate in Odoo or a connected cloud repository
+
+This project will also define the total cost of ownership (TCO) and the licensing model best suited for our
+environment.
+
+🎯 Project Scope & Deliverables
+✅ Milestone 1: Technical Feasibility Validation
+
+
+
+
+Assess the feasibility of implementing key process steps in Odoo and N8N:
+o
+
+API integrations (external services)
+
+o
+
+Single SignOn and Multifactor authentication
+
+o
+
+PDF document generation using templates
+
+o
+
+Embedding QR codes for validation
+
+o
+
+Integration with electronic signature providers
+
+o
+
+Integration with payment gateways
+
+o
+
+Manual Tasks using Forms
+
+Deliverable:. PoC implemented in Development Environment with a Sample Process that
+cover each of the previous technical features. (See Process Step Details)
+
+✅ Milestone 3: Development Environment Setup
+
+
+Set up a development environment, including:
+o
+
+Odoo
+
+o
+
+N8N
+
+o
+
+Database and API integration test tools
+
+
+
+Deliverable: Ready-to-use Dev Environment
+
+✅ Milestone 4: High-Level TCO Estimation
+
+
+
+
+Define a high-level Total Cost of Ownership for the full project implementation:
+o
+
+Licenses
+
+o
+
+Cloud infrastructure
+
+o
+
+Developer and support team costs
+
+Deliverable: TCO Summary Report (with pricing estimates and cost drivers)
+
+🕒 Timeline:
+Estimated/Expected duration: 2-4 weeks
+
+💼 Ideal Candidate:
+
+
+Proven experience with Odoo development and API
+
+
+
+Familiarity with n8n workflows and external API integrations
+
+
+
+Experience with PDF templating (HTML → PDF engines)
+
+
+
+Knowledge of QR code and e-signature APIs
+
+
+
+Ability to deliver clean, documented, production-ready automation
+
+
+
+Prior experience with PDF automation and electronic signature integrations
+
+
+
+Ability to clearly document technical findings and recommendations
+
+Please provide:
+
+
+Estimated effort in hours/days for each major item in the scope
+
+
+
+Expected timeline for delivery (in weeks)
+
+
+
+Pricing model (hourly, fixed-price, or blended) with estimated cost range
+
+
+
+Total Estimated Costs
+
+
+
+Any assumptions or dependencies considered in the estimation
+
+
+
+Available start date
+
+
+
+E-mail: gogarciao@gmail.com
+
+PROCESS STEP DETAILS
+Activi
+ty ID
+
+Actor
+
+1 Student
+
+Activity
+Start of the process
+request
+
+3 Student
+BPM
+Engine +
+4 Banner
+
+Authenticate / validate
+identity
+Complete process
+request form
+Validate academic
+status and academica
+requirements
+
+BPM
+5 Engine
+
+Decision: "Meets
+requirements?"
+
+2 Student
+
+7 Auditor
+
+Notify NOT fulfillment of
+academic requirements
+Review the cause of no
+student compliance
+
+BPM
+8 Engine
+
+Wait for compliance
+
+6 Auditor
+
+9 Student
+
+Process Payment
+
+Activity
+Type
+Start
+Event
+User
+Task +
+Script
+Task
+User
+Task
+Script
+Task
+Exclusiv
+e
+Gateway
+Send
+Task
+(email)
+User
+Task
+Boundar
+y Timer
+Event
+
+User
+Task
+
+Activity Description
+The student accesses the portal and clicks on “Request certificate”.
+Single Sign On + MFA Authentication + API call to obtain student id
+FROM the Student Information System
+Form interaction, where the student can select the certificate to be
+generated and confirm student program details.
+Checks student academic status and validates student academic
+requirements (compliance). (API call to the Student Information
+System)
+IF student academic requirements is OK then transfer to Process
+Payment
+IF student academic requirements is NO then send an email with
+explanation
+The backend analyst checks to see if the cause of not student
+compliance could be solved
+The case is paused for a maximum of 30 days pending compliance
+with the certificate requirements.
+"Form with application summary, including application number,
+certificate type, program, academic level, and certificate value.
+Interaction with:
+• Payment type.
+• Editable billing email.
+
+Then click the "Make Payment" button."
+
+BPM
+Engine +
+10 SIRE
+
+Build and send payment
+request
+
+11 Student
+
+Redirect to payment
+gateway
+
+BPM
+12 Engine
+
+Receive payment result
+
+Script
+Task
+Send
+Task
+(link)
+Intermedi
+ate
+Message
+Catch
+
+BPM
+13 Engine
+
+Decision: Validate
+payment status
+
+Exclusive
+Gateway
+
+BPM
+14 Engine
+BPM
+15 Engine
+BPM
+Engine +
+Andes
+16 SCD
+
+Consult pending
+payment
+
+Script
+Task
+Script
+Task
+
+BPM
+17 Engine
+BPM
+18 Engine
+
+Generate Certificate
+
+Compiles transaction data and sends payment request to the
+collection system.
+You are redirected to the payment gateway, enter your payment
+details, and receive confirmation or rejection.
+The payment gateway returns the transaction status to the platform.
+Payment callback received via webhook.
+• Approved: Proceeds to generating a certificate.
+• Pending: Proceeds to checking pending payments.
+• Failed (error): Displays the reason for rejection on the screen and
+cancels the case.
+If the result was Pending, the system periodically consults the
+status until a final value is received or the deadline expires (24
+hours).
+Creates the PDF with the corresponding data according to the HTML
+template of the certificate type.
+The document hash is sent to the digital signature service; the
+signed hash is returned, and the platform integrates it into the PDF.
+
+Deliver certificate and
+store file
+
+Script
+Task
+Send Task
+y Service
+Task
+
+Processrequest end
+
+End Event
+
+Completion is logged, metrics are updated, and an audit log is kept.
+
+Apply Digital Signature
+
+• Send Task and Service Task • Sends the certificate to the
+student's email.
+
+

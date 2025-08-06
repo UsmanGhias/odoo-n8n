@@ -1,0 +1,56 @@
+{
+  "name": "odoo-n8n-proposal",
+  "version": "1.0.0",
+  "description": "Odoo-N8N Integration Proposal Website - Academic Certificate Automation System",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "export": "next build && next export",
+    "deploy": "npm run build && vercel --prod"
+  },
+  "dependencies": {
+    "next": "^14.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "framer-motion": "^10.16.0",
+    "react-icons": "^4.11.0",
+    "chart.js": "^4.4.0",
+    "react-chartjs-2": "^5.2.0",
+    "lucide-react": "^0.292.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.8.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "autoprefixer": "^10.4.16",
+    "eslint": "^8.51.0",
+    "eslint-config-next": "^14.0.0",
+    "postcss": "^8.4.31",
+    "tailwindcss": "^3.3.5",
+    "typescript": "^5.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/UsmanGhias/odoo-n8n.git"
+  },
+  "keywords": [
+    "odoo",
+    "n8n",
+    "automation",
+    "academic",
+    "certificate",
+    "proposal",
+    "nextjs",
+    "react",
+    "typescript"
+  ],
+  "author": "Usman Ghias",
+  "license": "MIT"
+} 

@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "name": "odoo-n8n-proposal",
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/next"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/github",
+      "dest": "https://github.com/UsmanGhias/odoo-n8n"
+    },
+    {
+      "src": "/linkedin",
+      "dest": "https://www.linkedin.com/posts/m-usmanghias_automation-opensource-nocode-activity-7350615353934159872-6IKT"
+    },
+    {
+      "src": "/n8n",
+      "dest": "https://n8n.codcrafters.org"
+    },
+    {
+      "src": "/portfolio",
+      "dest": "https://usman.codcrafters.org"
+    }
+  ],
+  "env": {
+    "NEXT_PUBLIC_SITE_URL": "@site_url"
+  }
+} 
