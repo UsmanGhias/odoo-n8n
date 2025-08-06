@@ -24,8 +24,5 @@
       "src": "/portfolio",
       "dest": "https://usman.codcrafters.org"
     }
-  ],
-  "env": {
-    "NEXT_PUBLIC_SITE_URL": "@site_url"
-  }
+  ]
 } 
