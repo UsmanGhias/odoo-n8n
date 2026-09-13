@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>odoo-n8n - Usman Ghias</title>
+  <meta name="description" content="A professional proposal website for Odoo-N8N academic certificate automation system, showc">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --bg-card-hover: #1f2937;
+      --border-subtle: #1e293b;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --code-bg: #030712;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 16px;
+      padding-bottom: 60px;
+    }
+    header.site-header {
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header-logo {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .header-logo span {
+      color: var(--accent);
+    }
+    .header-links {
+      display: flex;
+      gap: 16px;
+    }
+    .header-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .header-links a:hover {
+      color: var(--text-main);
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 24px;
+    }
+    .hero {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 32px;
+      margin-bottom: 36px;
+    }
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .badge.lang {
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .badge.type {
+      color: #a78bfa;
+      border-color: rgba(167, 139, 250, 0.3);
+      background: rgba(167, 139, 250, 0.08);
+    }
+    h1.project-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    p.project-desc {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #090d16;
+    }
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+    .btn-secondary {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: #334155;
+    }
+    .content-area {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 36px 40px;
+    }
+    .content-area h1, .content-area h2, .content-area h3, .content-area h4 {
+      color: #ffffff;
+      margin-top: 1.8rem;
+      margin-bottom: 0.9rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .content-area h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; }
+    .content-area h2 { font-size: 1.35rem; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 6px; }
+    .content-area h3 { font-size: 1.15rem; }
+    .content-area p {
+      margin-bottom: 1.1rem;
+      color: #d1d5db;
+    }
+    .content-area ul, .content-area ol {
+      margin-bottom: 1.2rem;
+      padding-left: 24px;
+      color: #d1d5db;
+    }
+    .content-area li {
+      margin-bottom: 6px;
+    }
+    .content-area pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      margin-bottom: 1.4rem;
+    }
+    .content-area code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #7dd3fc;
+    }
+    .content-area pre code {
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      color: #e5e7eb;
+    }
+    .content-area blockquote {
+      border-left: 3px solid var(--accent);
+      padding-left: 16px;
+      margin: 1.2rem 0;
+      color: #9ca3af;
+      font-style: italic;
+    }
+    .content-area table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.4rem;
+    }
+    .content-area th, .content-area td {
+      padding: 10px 14px;
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+    .content-area th {
+      background: #1f2937;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .content-area img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      margin: 12px 0;
+    }
+    footer.site-footer {
+      margin-top: 60px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    footer.site-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer.site-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="https://usmanghias.github.io/Portfolio/" class="header-logo">Usman <span>Ghias</span></a>
+      <div class="header-links">
+        <a href="https://github.com/UsmanGhias/odoo-n8n" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://usmanghias.github.io/Portfolio/" target="_blank" rel="noopener">Portfolio</a>
+        <a href="https://codcrafters.org" target="_blank" rel="noopener">CODCrafters</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="meta-badges">
+        <span class="badge lang">TypeScript</span>
+        <span class="badge ">Open Source</span>
+        
+        <span class="badge">Branch: main</span>
+      </div>
+      <h1 class="project-title">odoo-n8n</h1>
+      <p class="project-desc">A professional proposal website for Odoo-N8N academic certificate automation system, showc</p>
+      <div class="hero-actions">
+        <a href="https://github.com/UsmanGhias/odoo-n8n" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub</a>
+        <a href="https://github.com/UsmanGhias/odoo-n8n/issues" class="btn btn-secondary" target="_blank" rel="noopener">Issues & Feedback</a>
+      </div>
+    </section>
+
+    <article class="content-area">
+      <h1 id="odoo-n8n-integration-proposal-website">Odoo-N8N Integration Proposal Website</h1>
+<p>A professional proposal website for Odoo-N8N academic certificate automation system, showcasing the complete solution with detailed timeline, cost breakdown, and technical specifications.</p>
+<h2 id="live-demo">🚀 Live Demo</h2>
+<ul>
+<li><strong>Website:</strong> <a href="https://odoo-n8n-proposal.vercel.app">Deployed on Vercel</a></li>
+<li><strong>N8N Server:</strong> <a href="https://n8n.codcrafters.org">n8n.codcrafters.org</a></li>
+<li><strong>Portfolio:</strong> <a href="https://usman.codcrafters.org">usman.codcrafters.org</a></li>
+</ul>
+<h2 id="project-highlights">📊 Project Highlights</h2>
+<h3 id="cost-effective-solution">Cost-Effective Solution</h3>
+<ul>
+<li><strong>Total Investment:</strong> $9,800 USD</li>
+<li><strong>Timeline:</strong> 8-10 weeks</li>
+<li><strong>Rate:</strong> $37/hour (competitive pricing)</li>
+<li><strong>Odoo Community Edition</strong> - 70% license cost savings</li>
+</ul>
+<h3 id="key-features">Key Features</h3>
+<ul>
+<li><strong>Complete Automation:</strong> 5-7 days → 24-48 hours processing</li>
+<li><strong>Scalable Architecture:</strong> Supports 1000+ concurrent users</li>
+<li><strong>100% Compliance:</strong> Digital signatures and audit trails</li>
+<li><strong>Self-Service Portal:</strong> Student-driven certificate requests</li>
+</ul>
+<h2 id="technology-stack">🛠️ Technology Stack</h2>
+<ul>
+<li><strong>Frontend:</strong> Next.js 14, React, TypeScript, Tailwind CSS</li>
+<li><strong>Animations:</strong> Framer Motion</li>
+<li><strong>Icons:</strong> Lucide React</li>
+<li><strong>Deployment:</strong> Vercel</li>
+</ul>
+<h2 id="project-structure">📁 Project Structure</h2>
+<pre><code>odoo-n8n/
+├── app/
+│   ├── components/
+│   │   ├── Hero.tsx              # Main landing section
+│   │   ├── ProjectOverview.tsx   # Project objectives &amp; tech stack
+│   │   ├── Timeline.tsx          # Project phases &amp; milestones
+│   │   ├── CostBreakdown.tsx     # Detailed cost analysis
+│   │   ├── TechnicalFeatures.tsx # Core features showcase
+│   │   ├── ProcessFlow.tsx       # Workflow visualization
+│   │   ├── TeamStructure.tsx     # Developer information
+│   │   ├── RiskAssessment.tsx    # Risk analysis
+│   │   ├── SuccessMetrics.tsx    # Performance metrics
+│   │   ├── ContactForm.tsx       # Project information
+│   │   ├── Header.tsx            # Navigation
+│   │   └── Footer.tsx            # Footer with links
+│   ├── globals.css               # Global styles
+│   ├── layout.tsx                # Root layout
+│   └── page.tsx                  # Main page
+├── public/                       # Static assets
+├── package.json                  # Dependencies
+├── next.config.js               # Next.js configuration
+├── tailwind.config.js           # Tailwind CSS config
+└── README.md                    # This file
+</code></pre>
+<h2 id="getting-started">🚀 Getting Started</h2>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Node.js 18+ </li>
+<li>npm or yarn</li>
+</ul>
+<h3 id="installation">Installation</h3>
+<ol>
+<li>
+<p><strong>Clone the repository</strong>
+   <code>bash
+   git clone https://github.com/UsmanGhias/odoo-n8n.git
+   cd odoo-n8n</code></p>
+</li>
+<li>
+<p><strong>Install dependencies</strong>
+   <code>bash
+   npm install</code></p>
+</li>
+<li>
+<p><strong>Run development server</strong>
+   <code>bash
+   npm run dev</code></p>
+</li>
+<li>
+<p><strong>Open in browser</strong>
+   <code>http://localhost:3000</code></p>
+</li>
+</ol>
+<h2 id="deployment">🚀 Deployment</h2>
+<h3 id="vercel-deployment">Vercel Deployment</h3>
+<ol>
+<li><strong>Connect to Vercel</strong></li>
+<li>Push code to GitHub: <code>https://github.com/UsmanGhias/odoo-n8n</code></li>
+<li>Import project in Vercel dashboard</li>
+<li>
+<p>Deploy automatically</p>
+</li>
+<li>
+<p><strong>Environment Variables</strong> (if needed)
+   <code>env
+   NEXT_PUBLIC_SITE_URL=https://your-domain.vercel.app</code></p>
+</li>
+<li>
+<p><strong>Build Command</strong>
+   <code>bash
+   npm run build</code></p>
+</li>
+<li>
+<p><strong>Output Directory</strong>
+   <code>.next</code></p>
+</li>
+</ol>
+<h3 id="manual-deployment">Manual Deployment</h3>
+<pre><code class="language-bash"># Build the project
+npm run build
+
+# Start production server
+npm start
+</code></pre>
+<h2 id="project-details">📋 Project Details</h2>
+<h3 id="developer-information">Developer Information</h3>
+<ul>
+<li><strong>Name:</strong> Usman Ghias</li>
+<li><strong>Role:</strong> Senior Odoo Developer &amp; N8N Specialist</li>
+<li><strong>Portfolio:</strong> <a href="https://usman.codcrafters.org">usman.codcrafters.org</a></li>
+<li><strong>Rate:</strong> $37/hour</li>
+<li><strong>Experience:</strong> 5+ years Odoo &amp; N8N</li>
+</ul>
+<h3 id="project-phases">Project Phases</h3>
+<ol>
+<li><strong>Phase 1 (Foundation):</strong> $3,267 - Environment setup &amp; core development</li>
+<li><strong>Phase 2 (Production):</strong> $4,267 - Deployment &amp; integrations  </li>
+<li><strong>Phase 3 (Support):</strong> $2,266 - Optimization &amp; handover</li>
+</ol>
+<h3 id="technology-stack_1">Technology Stack</h3>
+<ul>
+<li><strong>Backend:</strong> Odoo Community Edition, Python 3.8+, PostgreSQL</li>
+<li><strong>Automation:</strong> N8N Workflow Engine, Node.js 16+, TypeScript</li>
+<li><strong>Frontend:</strong> React.js, TypeScript, Tailwind CSS</li>
+<li><strong>Infrastructure:</strong> Ubuntu 20.04 LTS, Nginx, Docker</li>
+<li><strong>Security:</strong> OAuth 2.0, JWT Tokens, REST APIs</li>
+<li><strong>Integrations:</strong> Banner Student System, SIRE Payment Gateway, Andes SCD</li>
+</ul>
+<h2 id="links">🔗 Links</h2>
+<ul>
+<li><strong>GitHub Repository:</strong> <a href="https://github.com/UsmanGhias/odoo-n8n">github.com/UsmanGhias/odoo-n8n</a></li>
+<li><strong>LinkedIn Post:</strong> <a href="https://www.linkedin.com/posts/m-usmanghias_automation-opensource-nocode-activity-7350615353934159872-6IKT">N8N Automation Project</a></li>
+<li><strong>N8N Server:</strong> <a href="https://n8n.codcrafters.org">n8n.codcrafters.org</a></li>
+<li><strong>Portfolio:</strong> <a href="https://usman.codcrafters.org">usman.codcrafters.org</a></li>
+</ul>
+<h2 id="license">📄 License</h2>
+<p>This project is created for professional proposal purposes.</p>
+<hr />
+<p><strong>Developed by Usman Ghias</strong> - Senior Odoo Developer &amp; N8N Specialist </p>
+    </article>
+
+    <footer class="site-footer">
+      <p>Project documentation maintained by <a href="https://github.com/UsmanGhias">Usman Ghias</a>, Founder & Lead Architect at <a href="https://codcrafters.org">CODCrafters</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>
