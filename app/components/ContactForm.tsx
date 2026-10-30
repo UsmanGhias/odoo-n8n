@@ -58,7 +58,7 @@ export default function ContactForm() {
   ]
 
   const portfolio = {
-    url: 'usman.codcrafters.org',
+    url: 'usmanghias.co.uk',
     description: 'View my portfolio and previous work'
   }
 

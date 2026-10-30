@@ -45,7 +45,7 @@ export default function CostBreakdown() {
     totalHours: 264,
     totalCost: 9768,
     experience: '5+ years Odoo & N8N experience',
-    portfolio: 'usman.codcrafters.org'
+    portfolio: 'usmanghias.co.uk'
   }
 
   const savings = [

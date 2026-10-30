@@ -128,7 +128,7 @@ export default function Hero() {
                 <ArrowRight className="ml-2 inline" size={20} />
               </a>
               <a 
-                href="https://usman.codcrafters.org" 
+                href="https://usmanghias.co.uk" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="btn-secondary text-lg px-8 py-4 flex items-center justify-center"

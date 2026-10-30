@@ -23,7 +23,7 @@ export default function TeamStructure() {
       description: 'Senior Odoo Developer & N8N Specialist - End-to-end project delivery',
       icon: User,
       color: 'bg-blue-500',
-      portfolio: 'usman.codcrafters.org'
+      portfolio: 'usmanghias.co.uk'
     }
   ]
 

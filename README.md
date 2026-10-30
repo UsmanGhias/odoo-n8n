@@ -6,7 +6,7 @@ A professional proposal website for Odoo-N8N academic certificate automation sys
 
 - **Website:** [Deployed on Vercel](https://odoo-n8n-proposal.vercel.app)
 - **N8N Server:** [n8n.codcrafters.org](https://n8n.codcrafters.org)
-- **Portfolio:** [usman.codcrafters.org](https://usman.codcrafters.org)
+- **Portfolio:** [usmanghias.co.uk](https://usmanghias.co.uk)
 
 ## 📊 Project Highlights
 
@@ -125,7 +125,7 @@ npm start
 ### Developer Information
 - **Name:** Usman Ghias
 - **Role:** Senior Odoo Developer & N8N Specialist
-- **Portfolio:** [usman.codcrafters.org](https://usman.codcrafters.org)
+- **Portfolio:** [usmanghias.co.uk](https://usmanghias.co.uk)
 - **Rate:** $37/hour
 - **Experience:** 5+ years Odoo & N8N
 
@@ -147,7 +147,7 @@ npm start
 - **GitHub Repository:** [github.com/UsmanGhias/odoo-n8n](https://github.com/UsmanGhias/odoo-n8n)
 - **LinkedIn Post:** [N8N Automation Project](https://www.linkedin.com/posts/m-usmanghias_automation-opensource-nocode-activity-7350615353934159872-6IKT)
 - **N8N Server:** [n8n.codcrafters.org](https://n8n.codcrafters.org)
-- **Portfolio:** [usman.codcrafters.org](https://usman.codcrafters.org)
+- **Portfolio:** [usmanghias.co.uk](https://usmanghias.co.uk)
 
 ## 📄 License
 

@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['localhost', 'n8n.codcrafters.org', 'usman.codcrafters.org'],
+    domains: ['localhost', 'n8n.codcrafters.org', 'usmanghias.co.uk'],
   },
   async redirects() {
     return [
